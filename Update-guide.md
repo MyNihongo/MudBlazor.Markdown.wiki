@@ -1,3 +1,12 @@
+## Update to 0.0.5
+In WebAssembly
+```cs
+builder.Services.AddMudMarkdownServices();
+```
+In Server
+```cs
+services.AddMudMarkdownServices();
+```
 ## Update to 0.0.4
 Property `H*Typo` has been replaced with `OverrideHeaderTypo`.
 ```razor

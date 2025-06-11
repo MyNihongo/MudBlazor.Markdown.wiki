@@ -50,6 +50,12 @@ Content of the file is:
 
 ![image](https://github.com/user-attachments/assets/6cbe9c76-b3a3-45ed-86ad-578d0edfc5b7)
 
+# HasTableOfContents
+TODO
+
+# TableOfContentsHeader
+TODO
+
 # Styling
 Define custom styling of the markdown component.
 
@@ -122,3 +128,15 @@ Styling of `<MudCodeHighlight />`.
 	};
 }
 ```
+
+# LinkCommand
+TODO
+
+# OverrideLinkUrl
+TODO
+
+# OverrideHeaderTypo
+TODO
+
+# MarkdownPipeline
+TODO

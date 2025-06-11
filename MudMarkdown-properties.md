@@ -51,10 +51,26 @@ Content of the file is:
 ![image](https://github.com/user-attachments/assets/6cbe9c76-b3a3-45ed-86ad-578d0edfc5b7)
 
 # HasTableOfContents
-TODO
+Gets or sets a flag whether a table of contents is shown. Defaults to `false`.
+```razor
+<MudMarkdown
+	Value="some value"
+	HasTableOfContents="true"
+/>
+```
+![image](https://github.com/user-attachments/assets/b9968fa1-813a-4512-b366-4a8edbadb53f)
 
 # TableOfContentsHeader
-TODO
+Gets or sets a title of the table of contents. Defaults to `null`. If it is empty, then the title is not rendered. It has no effect in case `HasTableOfContents` is `false`.
+
+```razor
+<MudMarkdown
+	Value="some value"
+	HasTableOfContents="true"
+	TableOfContentsHeader="My cool header"
+/>
+```
+![image](https://github.com/user-attachments/assets/34c91fab-38f6-46af-b630-ea171592305d)
 
 # Styling
 Define custom styling of the markdown component.

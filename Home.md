@@ -1,1 +1,2 @@
-Welcome to the MudBlazor.Markdown wiki!
+Guide about available properties.  
+[MudMarkdown properties](https://github.com/MyNihongo/MudBlazor.Markdown/wiki/MudMarkdown-properties)

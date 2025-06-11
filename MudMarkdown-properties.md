@@ -60,10 +60,65 @@ Styling of `<MudSimpleTable />`.
 - Elevation (int): The size of the drop shadow. Defaults to `1`. A higher number creates a heavier drop shadow. Use a value of `0` for no shadow.
 - CellMinWidth (int?): Sets the minimum width of a table cell. Defaults to `null`.
 
+```razor
+<MudMarkdown
+	Value="some markdown value"
+	Styling="Styling"
+/>
+
+@code
+{
+	private readonly static MudMarkdownStyling Styling = new()
+	{
+		Table =
+		{
+			Elevation = 16,
+			CellMinWidth = 100,
+		},
+	};
+}
+```
+
 ### Link
 Styling of `<MudLink />`.
 - Underline (enum): Applies an underline to the link. Defaults to `Hover`.
 
+```razor
+<MudMarkdown
+	Value="some markdown value"
+	Styling="Styling"
+/>
+
+@code
+{
+	private readonly static MudMarkdownStyling Styling = new()
+	{
+		Link =
+		{
+			Underline = Underline.Always,
+		},
+	};
+}
+```
+
 ### CodeBlock
 Styling of `<MudCodeHighlight />`.
   - Theme (enum): Sets the theme of the code block. Defaults to `Default`.
+
+```razor
+<MudMarkdown
+	Value="some markdown value"
+	Styling="Styling"
+/>
+
+@code
+{
+	private readonly static MudMarkdownStyling Styling = new()
+	{
+		CodeBlock =
+		{
+			Theme = CodeBlockTheme.DraculaBase16,
+		},
+	};
+}
+```

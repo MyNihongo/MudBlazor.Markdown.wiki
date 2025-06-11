@@ -146,10 +146,44 @@ Styling of `<MudCodeHighlight />`.
 ```
 
 # LinkCommand
-TODO
+Gets or sets a custom command that is invoked when a link is clicked. Defaults to `null`.
+
+```razor
+<MudMarkdown
+	Value="some markdown value"
+	LinkCommand="LinkCommand"
+/>
+
+@code
+{
+	// Using ReactiveUI
+	private readonly ICommand LinkCommand = ReactiveCommand
+		.Create<string>(url => Debug.WriteLine($"URL clicked, url=`{url}`"));
+}
+```
 
 # OverrideLinkUrl
-TODO
+Gets or sets a custom function that can override the URL text.
+
+```razor
+<MudMarkdown
+	Value="some markdown value"
+	OverrideLinkUrl="@GetLinkText"
+/>
+
+@code
+{
+	private static string? GetLinkText(LinkInline x)
+	{
+		if (x.Url.StartsWith('a'))
+			return "http://localhost:15310";
+		if (x.Url.EndsWith("cool"))
+			return "https://mudblazor.com/";
+
+		return null;
+	}
+}
+```
 
 # OverrideHeaderTypo
 TODO

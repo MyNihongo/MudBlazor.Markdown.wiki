@@ -49,3 +49,17 @@ Content of the file is:
 ```
 
 ![image](https://github.com/user-attachments/assets/6cbe9c76-b3a3-45ed-86ad-578d0edfc5b7)
+
+# Styling
+Define custom styling of the markdown component.
+
+Available properties:
+- Table: styling of `<MudSimpleTable />`
+  - IsStriped (bool): Uses alternating colors for table rows. Defaults to `true`.
+  - IsBordered (bool): Shows left and right borders for each table cell. Defaults to `true`.
+  - Elevation (int): The size of the drop shadow. Defaults to `1`. A higher number creates a heavier drop shadow. Use a value of `0` for no shadow.
+  - CellMinWidth (int?): Sets the minimum width of a table cell. Defaults to `null`.
+- Link: styling of `<MudLink />`
+  - Underline (enum): Applies an underline to the link. Defaults to `Hover`.
+- CodeBlock: styling of `<MudCodeHighlight />`
+  - Theme (enum): Sets the theme of the code block. Defaults to `Default`.

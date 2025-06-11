@@ -163,17 +163,17 @@ Gets or sets a custom command that is invoked when a link is clicked. Defaults t
 ```
 
 # OverrideLinkUrl
-Gets or sets a custom function that can override the URL text.
+Gets or sets a custom function that can override the URL text. Defaults to `null`.
 
 ```razor
 <MudMarkdown
 	Value="some markdown value"
-	OverrideLinkUrl="@GetLinkText"
+	OverrideLinkUrl="@OverrideLinkUrl"
 />
 
 @code
 {
-	private static string? GetLinkText(LinkInline x)
+	private static string? OverrideLinkUrl(LinkInline x)
 	{
 		if (x.Url.StartsWith('a'))
 			return "http://localhost:15310";
@@ -186,7 +186,51 @@ Gets or sets a custom function that can override the URL text.
 ```
 
 # OverrideHeaderTypo
-TODO
+Gets or sets a custom function that defines what heading tag will be rendered. Defaults to `null`.
+
+```razor
+<MudMarkdown
+	Value="some markdown value"
+	OverrideHeaderTypo="@OverrideHeaderTypo"
+/>
+
+@code
+{
+	private static Typo OverrideHeaderTypo(Typo x)
+	{
+		return x switch
+		{
+			Typo.h1 => Typo.h4,
+			Typo.h2 => Typo.h1,
+			Typo.h3 => Typo.h2,
+			_ => x,
+		};
+	}
+}
+```
 
 # MarkdownPipeline
-TODO
+Gets or sets a custom markdown pipeline. Defaults to the following implementation.
+```cs
+new MarkdownPipelineBuilder()
+	.UseAdvancedExtensions()
+	.Build()
+```
+
+```razor
+<MudMarkdown
+	Value="some markdown value"
+	MarkdownPipeline="MarkdownPipeline"
+/>
+
+@code
+{
+	private static readonly MarkdownPipeline MarkdownPipeline =
+		new MarkdownPipelineBuilder()
+			.UseDiagrams()
+			.UseMathematics()
+			.UseEmojiAndSmiley()
+			.UseFooters()
+			.Build();
+}
+```

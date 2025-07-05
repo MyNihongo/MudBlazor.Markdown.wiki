@@ -81,6 +81,7 @@ Styling of `<MudSimpleTable />`.
 - IsBordered (bool): Shows left and right borders for each table cell. Defaults to `true`.
 - Elevation (int): The size of the drop shadow. Defaults to `1`. A higher number creates a heavier drop shadow. Use a value of `0` for no shadow.
 - CellMinWidth (int?): Sets the minimum width of a table cell. Defaults to `null`.
+- Dense (bool): Uses compact padding for all rows. Defaults to `false`.
 
 ```razor
 <MudMarkdown

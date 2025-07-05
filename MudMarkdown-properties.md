@@ -151,8 +151,8 @@ Define custom behaviour of the markdown component.
 
 ## Link
 Behaviour of `<MudLink />`.
-- LinkCommand (ICommand): Gets or sets a custom command that is invoked when a link is clicked. Defaults to `null`.
-- OverrideLinkUrl (Func<LinkInline, string?>): Gets or sets a custom function that can override the URL text. Defaults to `null`.
+- Command (ICommand): Gets or sets a custom command that is invoked when a link is clicked. Defaults to `null`.
+- OverrideUrl (Func<LinkInline, string?>): Gets or sets a custom function that can override the URL text. Defaults to `null`.
 - DisableTargetBlank (bool): Gets or sets a value indicating whether the `target="_blank"` attribute is disabled for *external* links. Defaults to `false`.
 
 ```razor
@@ -167,8 +167,8 @@ Behaviour of `<MudLink />`.
 	{
 		Link =
 		{
-			LinkCommand = ReactiveCommand.Create<string>(url => Debug.WriteLine($"URL clicked, url=`{url}`")), // Using ReactiveUI
-			OverrideLinkUrl = OverrideLinkUrl,
+			Command = ReactiveCommand.Create<string>(url => Debug.WriteLine($"URL clicked, url=`{url}`")), // Using ReactiveUI
+			OverrideUrl = OverrideLinkUrl,
 			DisableTargetBlank = true,
 		},
 	};
@@ -201,11 +201,11 @@ Behaviour of the heading `<MudText />`.
 	{
 		Heading =
 		{
-			OverrideHeaderTypo = OverrideHeaderTypo,
+			OverrideTypo = OverrideTypo,
 		},
 	};
 
-	private static Typo OverrideHeaderTypo(Typo x)
+	private static Typo OverrideTypo(Typo x)
 	{
 		return x switch
 		{

@@ -187,7 +187,7 @@ Behaviour of `<MudLink />`.
 
 ## Heading
 Behaviour of the heading `<MudText />`.
-- OverrideHeaderTypo (Func<Typo, Typo>): Gets or sets a custom function that defines what heading tag will be rendered. Defaults to `null`.
+- OverrideTypo (Func<Typo, Typo>): Gets or sets a custom function that defines what heading tag will be rendered. Defaults to `null`.
 
 ```razor
 <MudMarkdown

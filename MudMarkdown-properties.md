@@ -234,7 +234,7 @@ new MarkdownPipelineBuilder()
 
 @code
 {
-	private static readonly MarkdownPipeline MarkdownPipeline =
+	private readonly static MarkdownPipeline MarkdownPipeline =
 		new MarkdownPipelineBuilder()
 			.UseDiagrams()
 			.UseMathematics()

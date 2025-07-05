@@ -146,34 +146,33 @@ Styling of `<MudCodeHighlight />`.
 }
 ```
 
-# LinkCommand
-Gets or sets a custom command that is invoked when a link is clicked. Defaults to `null`.
+# Props
+Define custom behaviour of the markdown component.
+
+## Link
+Behaviour of `<MudLink />`.
+- LinkCommand (ICommand): Gets or sets a custom command that is invoked when a link is clicked. Defaults to `null`.
+- OverrideLinkUrl (Func<LinkInline, string?>): Gets or sets a custom function that can override the URL text. Defaults to `null`.
+- DisableTargetBlank (bool): Gets or sets a value indicating whether the `target="_blank"` attribute is disabled for *external* links. Defaults to `false`.
 
 ```razor
 <MudMarkdown
 	Value="some markdown value"
-	LinkCommand="LinkCommand"
+	Props="Props"
 />
 
 @code
 {
-	// Using ReactiveUI
-	private readonly ICommand LinkCommand = ReactiveCommand
-		.Create<string>(url => Debug.WriteLine($"URL clicked, url=`{url}`"));
-}
-```
+	private readonly static MudMarkdownProps Props = new()
+	{
+		Link =
+		{
+			LinkCommand = ReactiveCommand.Create<string>(url => Debug.WriteLine($"URL clicked, url=`{url}`")), // Using ReactiveUI
+			OverrideLinkUrl = OverrideLinkUrl,
+			DisableTargetBlank = true,
+		},
+	};
 
-# OverrideLinkUrl
-Gets or sets a custom function that can override the URL text. Defaults to `null`.
-
-```razor
-<MudMarkdown
-	Value="some markdown value"
-	OverrideLinkUrl="@OverrideLinkUrl"
-/>
-
-@code
-{
 	private static string? OverrideLinkUrl(LinkInline x)
 	{
 		if (x.Url.StartsWith('a'))
@@ -186,17 +185,26 @@ Gets or sets a custom function that can override the URL text. Defaults to `null
 }
 ```
 
-# OverrideHeaderTypo
-Gets or sets a custom function that defines what heading tag will be rendered. Defaults to `null`.
+## Heading
+Behaviour of the heading `<MudText />`.
+- OverrideHeaderTypo (Func<Typo, Typo>): Gets or sets a custom function that defines what heading tag will be rendered. Defaults to `null`.
 
 ```razor
 <MudMarkdown
 	Value="some markdown value"
-	OverrideHeaderTypo="@OverrideHeaderTypo"
+	Props="Props"
 />
 
 @code
 {
+	private readonly static MudMarkdownProps Props = new()
+	{
+		Heading =
+		{
+			OverrideHeaderTypo = OverrideHeaderTypo,
+		},
+	};
+
 	private static Typo OverrideHeaderTypo(Typo x)
 	{
 		return x switch

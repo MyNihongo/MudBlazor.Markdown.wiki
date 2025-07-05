@@ -91,7 +91,7 @@ Styling of `<MudSimpleTable />`.
 
 @code
 {
-	private readonly static MudMarkdownStyling Styling = new()
+	private static readonly MudMarkdownStyling Styling = new()
 	{
 		Table =
 		{
@@ -114,7 +114,7 @@ Styling of `<MudLink />`.
 
 @code
 {
-	private readonly static MudMarkdownStyling Styling = new()
+	private static readonly MudMarkdownStyling Styling = new()
 	{
 		Link =
 		{
@@ -136,7 +136,7 @@ Styling of `<MudCodeHighlight />`.
 
 @code
 {
-	private readonly static MudMarkdownStyling Styling = new()
+	private static readonly MudMarkdownStyling Styling = new()
 	{
 		CodeBlock =
 		{
@@ -163,7 +163,7 @@ Behaviour of `<MudLink />`.
 
 @code
 {
-	private readonly static MudMarkdownProps Props = new()
+	private static readonly MudMarkdownProps Props = new()
 	{
 		Link =
 		{
@@ -197,7 +197,7 @@ Behaviour of the heading `<MudText />`.
 
 @code
 {
-	private readonly static MudMarkdownProps Props = new()
+	private static readonly MudMarkdownProps Props = new()
 	{
 		Heading =
 		{
@@ -234,7 +234,7 @@ new MarkdownPipelineBuilder()
 
 @code
 {
-	private readonly static MarkdownPipeline MarkdownPipeline =
+	private static readonly MarkdownPipeline MarkdownPipeline =
 		new MarkdownPipelineBuilder()
 			.UseDiagrams()
 			.UseMathematics()

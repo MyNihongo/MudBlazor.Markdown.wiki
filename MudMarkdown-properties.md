@@ -175,6 +175,9 @@ Behaviour of `<MudLink />`.
 
 	private static string? OverrideLinkUrl(LinkInline x)
 	{
+		if (string.IsNullOrEmpty(x.Url))
+			return null;
+
 		if (x.Url.StartsWith('a'))
 			return "http://localhost:15310";
 		if (x.Url.EndsWith("cool"))

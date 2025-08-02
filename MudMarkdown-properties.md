@@ -126,7 +126,12 @@ Styling of `<MudLink />`.
 
 ### CodeBlock
 Styling of `<MudCodeHighlight />`.
-  - Theme (enum): Sets the theme of the code block. Defaults to `Default`.
+- Theme (enum): Sets the theme of the code block. Defaults to `Default`.
+- CopyButton (enum): Gets or sets how the copy button is displayed in the code block. Defaults to `OnHover`
+  - None: No copy button is displayed.
+  - OnHover: The copy button is absolutely positioned and only visible when the user hovers over the code block.
+  - Sticky: The copy button is always visible and positioned in a fixed location within the code block.
+- CopyButtonText (string): Gets or sets the text displayed on the copy button. If `null` *"Copied!"* will be displayed. Defaults to `null`.
 
 ```razor
 <MudMarkdown
